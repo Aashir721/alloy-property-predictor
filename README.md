@@ -199,7 +199,7 @@ Open `analysis/MPEA_dashboard.pbix` in [Power BI Desktop](https://www.microsoft.
 - **Small data for UTS and elongation** (about 300 rows each), so those scores are less reliable.
 - **Processing matters.** Two alloys with the same formula can behave differently depending on how they were made and heat-treated. The models only see a broad processing category, not the full details.
 - **Phase must be known.** Phase is an input, so to predict a completely new alloy you would first have to measure or estimate its phase.
-- **A paper ID was left in two models.** The yield strength and elongation workflows include `Reference_ID` (the ID number of the source paper) as an input. It is not a property of the alloy and should be excluded in a future version, so treat those two scores with some caution.
+- **A paper ID was left in two models.** The yield strength and elongation workflows include `Reference_ID` (the ID number of the source paper) as an input. It is not a property of the alloy and should be excluded in a future version, so treat those two scores with some caution. The yield strength workflow also includes `Elong_capped`, a flag for compression tests that were stopped at 50% strain.
 - **Unstable linear model for elongation.** With 80/20 random splits, Linear Regression scored R² = -0.549 for elongation. That is not a bug: with so little data, some random splits are very unlucky. The 10-fold cross-validation score (0.324) is the reliable figure.
 - **The same alloy can appear in both training and testing data**, because the dataset has repeated measurements of some alloys. Real performance on completely new alloys may be a little lower.
 
